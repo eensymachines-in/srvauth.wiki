@@ -9,3 +9,13 @@ It can connect to the designated service api on the cloud and check for authenti
 
 Worker containers each can have their own halt socket that this service sends a message to.
 
+#### What to expect on the listener socket ?
+
+```json
+{
+    "auth": true,
+    "reg": true
+}
+```
+
+Listeners can expect a short (512 MB, max) message on the `halt.sock` for communication from `srvauth`. This message denotes status of 2 things : Authentication success/ fail, Registration success / fail. Either of the cases the srvauth shall exit once it has deposited the message on all sockets
